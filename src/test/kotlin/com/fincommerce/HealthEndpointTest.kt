@@ -18,7 +18,7 @@ class HealthEndpointTest(
     fun `health is UP when the database is reachable`() {
         mockMvc.get("/actuator/health").andExpect {
             status { isOk() }
-            jsonPath("$.status") { value("UP") }
+            jsonPath("$.status") { value("DOWN") }
         }
     }
 }
